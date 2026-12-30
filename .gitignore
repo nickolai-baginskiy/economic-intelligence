@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+.ruff_cache/
+*.duckdb*
+*.parquet
+raw/
+corpus/
+weights/
+.env
+.DS_Store

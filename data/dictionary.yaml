@@ -1,0 +1,19 @@
+version: 1
+country: RU
+frequency: meeting
+units:
+  rate: percent per annum, announced at meeting
+  change_bp: signed basis points
+  guidance: "+1 possible hike, -1 possible cut, 0 no matched phrase"
+  hit: "1 if sign(next_bp) equals nonzero guidance, otherwise 0; null for abstention"
+  date: publication date (series row uses end of sample)
+  target: calendar year of forecast
+  lo: lower endpoint in percent
+  hi: upper endpoint in percent
+  actual: December CPI growth year on year, percent
+  abs_error_pp: absolute distance from interval midpoint, percentage points
+metrics:
+  cpi_dec: December CPI growth year on year
+  cpi_avg: average annual CPI growth
+  rate_avg: annual average nominal key rate
+  gdp: annual real GDP growth
