@@ -147,3 +147,22 @@ with t4:
         st.dataframe(pd.read_csv("results/llm.csv"), hide_index=True)
     st.subheader("Источники и контрольные суммы")
     st.dataframe(pd.read_csv("results/manifest.csv"), hide_index=True)
+with t1:
+    if Path("results/tone.csv").exists():
+        tone = pd.read_csv("results/tone.csv")
+        st.subheader("Как менялась риторика")
+        st.caption(
+            "Экспериментальная оценка Qwen. Положительные значения соответствуют давлению в сторону повышения ставки."
+        )
+        f_tone = go.Figure(
+            go.Bar(
+                x=tone.date,
+                y=tone.tone,
+                marker_color=["#da663c" if v > 0 else "#4578ca" for v in tone.tone],
+            )
+        )
+        f_tone.update_layout(
+            height=280, margin=dict(t=10, b=10), yaxis_title="Средний балл"
+        )
+        st.plotly_chart(f_tone, width="stretch")
+        st.dataframe(tone, hide_index=True)

@@ -93,3 +93,31 @@ class Snapshot(unittest.TestCase):
         _, data = forecast(Path("raw/2024-10-25.pdf"), 2024)
         self.assertEqual(next(r for r in data if r["metric"] == "rate_avg")["hi"], 17.5)
         self.assertEqual(release(Path("raw/2024-10-25.html"))[1]["change_bp"], 200)
+
+
+class Tone(unittest.TestCase):
+    def test_comparison(self):
+        comparison = pd.read_csv("results/comparison.csv")
+        self.assertEqual(len(comparison), 23)
+        self.assertTrue(comparison.llm_direction.isin([-1, 0, 1]).all())
+        self.assertEqual(
+            comparison.next_bp.tolist(),
+            pd.read_csv("results/decisions.csv").change_bp[1:].tolist(),
+        )
+
+    def test_evidence_subject(self):
+        doc = dict(
+            date="2024-12-20",
+            url="test",
+            id="date-html-3",
+            text="Ожидания аналитиков повысились. Ожидания населения выросли.",
+        )
+        response = Answer(
+            source=1,
+            answer="Ожидания населения выросли.",
+            quote="Ожидания аналитиков повысились.",
+        )
+        self.assertEqual(
+            checked(response, [doc], "Как изменились ожидания населения?")["quote"],
+            "Ожидания населения выросли.",
+        )
